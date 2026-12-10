@@ -11,6 +11,8 @@ orientation = portrait
 android.api = 34
 android.minapi = 26
 android.archs = arm64-v8a
+android.build_tools_version = 34.0.0
+
 android.allow_backup = True
 
 # Разрешения и feature для NFC — добавляются в AndroidManifest.xml
