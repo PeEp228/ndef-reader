@@ -18,10 +18,17 @@ jobs:
           sudo apt update
           sudo apt install -y autoconf libtool pkg-config zlib1g-dev \
               libncurses5-dev libncursesw5-dev libtinfo-dev cmake \
-              libffi-dev libssl-dev
+              libffi-dev libssl-dev wget unzip
       - name: Build APK
         run: |
           pip install buildozer cython
+          SDK=$HOME/.buildozer/android/platform/android-sdk
+          mkdir -p $SDK/tools/bin
+          wget -q https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip -O /tmp/clt.zip
+          unzip -q /tmp/clt.zip -d /tmp/clt
+          cp -r /tmp/clt/cmdline-tools/bin /tmp/clt/cmdline-tools/lib $SDK/tools/
+          chmod +x $SDK/tools/bin/*
+          yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK --licenses
           buildozer android debug
       - name: Upload APK
         uses: actions/upload-artifact@v4
